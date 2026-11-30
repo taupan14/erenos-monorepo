@@ -28,6 +28,10 @@ const EXPECTED = [
   [`${L}/admisi/page.tsx`, "AdmissionPage", "/id/admisi"],
   [`${L}/kontak/page.tsx`, "ContactPage", "/id/kontak"],
   [`${L}/faq/page.tsx`, "FaqPage", "/id/faq"],
+  [`${L}/karir/page.tsx`, "CareersPage", "/id/karir"],
+  [`${L}/halaman/[slug]/page.tsx`, "CustomPage", "/id/halaman/nama-halaman"],
+  [`${L}/halaman/preview/page.tsx`, "CustomPagePreview", "/id/halaman/preview"],
+  [`${L}/karir/[slug]/page.tsx`, "CareerPage", "/id/karir/nama-lowongan"],
   [`${L}/kebijakan-privasi/page.tsx`, "PrivacyPage", "/id/kebijakan-privasi"],
   [`${L}/syarat-ketentuan/page.tsx`, "TermsPage", "/id/syarat-ketentuan"],
   [

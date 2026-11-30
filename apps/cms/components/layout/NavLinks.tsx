@@ -10,6 +10,8 @@ type Item = { href: string; label: string; ready: boolean; roles?: UserRole[] };
 const NAV: Item[] = [
   { href: "/", label: "Dasbor", ready: true },
   { href: "/konten", label: "Konten", ready: true },
+  { href: "/karir", label: "Karir", ready: true },
+  { href: "/halaman-khusus", label: "Halaman Khusus", ready: true },
   { href: "/media", label: "Media", ready: true },
   { href: "/admisi", label: "Admisi", ready: true, roles: ["super_admin"] },
   { href: "/inquiry", label: "Inquiry", ready: true, roles: ["super_admin"] },

@@ -173,3 +173,28 @@ export type AdmissionRow = {
   level: string | null;
   sort_order: number;
 };
+
+export type CareerRow = {
+  id: string;
+  slug: string;
+  title: string;
+  title_en: string | null;
+  department: string | null;
+  department_en: string | null;
+  summary: string | null;
+  summary_en: string | null;
+  location: string | null;
+  location_en: string | null;
+  employment_type: string;
+  deadline: string | null;
+  published_at: string | null;
+};
+
+export type CareerDetail = CareerRow & {
+  description: string;
+  description_en: string | null;
+  requirements: string;
+  requirements_en: string | null;
+  apply_type: "email" | "whatsapp" | "url";
+  apply_target: string | null;
+};

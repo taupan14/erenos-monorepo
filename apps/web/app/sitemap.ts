@@ -14,6 +14,7 @@ const STATIC_PATHS = [
   "/galeri",
   "/admisi",
   "/kontak",
+  "/karir",
   "/faq",
   "/kebijakan-privasi",
   "/syarat-ketentuan",
@@ -22,12 +23,14 @@ const STATIC_PATHS = [
 /** Sitemap dwibahasa: tiap halaman muncul untuk /id dan /en lengkap dengan hreflang (alternates). */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = siteUrl();
-  const { levels, news, albums } = await getSitemapData();
+  const { levels, news, albums, careers, customPages } = await getSitemapData();
 
   const entries: { path: string; lastModified?: Date }[] = [
     ...STATIC_PATHS.map((path) => ({ path })),
     ...levels.map((s) => ({ path: `/akademik/${s}` })),
     ...albums.map((s) => ({ path: `/galeri/${s}` })),
+    ...careers.map((s) => ({ path: `/karir/${s}` })),
+    ...customPages.map((s) => ({ path: `/halaman/${s}` })),
     ...news.map((n) => ({
       path: `/berita/${n.slug}`,
       lastModified: n.published_at ? new Date(n.published_at) : undefined,

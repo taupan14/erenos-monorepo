@@ -1,4 +1,5 @@
 import { cache } from "react";
+import type { NavRow } from "./nav";
 import { supabase } from "./supabase";
 import type {
   AboutPage,
@@ -15,6 +16,8 @@ import type {
   LevelRow,
   NewsRow,
   SiteSettings,
+  CareerDetail,
+  CareerRow,
 } from "./types";
 
 // Semua query memakai client anon: RLS hanya mengembalikan konten berstatus 'published'.
@@ -49,6 +52,19 @@ export const getLevels = cache(async (): Promise<LevelRow[]> => {
     .order("sort_order");
   logError("academic_levels", error);
   return (data as unknown as LevelRow[]) ?? [];
+});
+
+/** Menu header yang terbit (menu tetap + custom + sub-menu). Kosong/gagal → header memakai susunan bawaan. */
+export const getNavRows = cache(async (): Promise<NavRow[]> => {
+  const { data, error } = await supabase
+    .from("nav_items")
+    .select(
+      "id, parent_id, kind, fixed_key, label, label_en, href, open_new_tab, sort_order, page:custom_pages(slug)",
+    )
+    .eq("status", "published")
+    .order("sort_order");
+  logError("nav_items", error);
+  return (data as unknown as NavRow[]) ?? [];
 });
 
 async function getHeroSlides(): Promise<HeroSlideRow[]> {
@@ -329,9 +345,77 @@ export const getAdmission = cache(async (): Promise<AdmissionRow[]> => {
   return (data as unknown as AdmissionRow[]) ?? [];
 });
 
+// ---------------------------------------------------------------------------
+// Karir
+// ---------------------------------------------------------------------------
+
+const CAREER_LIST =
+  "id, slug, title, title_en, department, department_en, summary, summary_en, location, location_en, employment_type, deadline, published_at";
+
+const todayJakarta = () =>
+  new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Jakarta" });
+
+/** Lowongan terbit yang belum melewati batas pendaftaran. */
+export const getCareers = cache(async (): Promise<CareerRow[]> => {
+  const { data, error } = await supabase
+    .from("careers")
+    .select(CAREER_LIST)
+    .eq("status", "published")
+    .or(`deadline.is.null,deadline.gte.${todayJakarta()}`)
+    .order("published_at", { ascending: false });
+  logError("careers", error);
+  return (data as unknown as CareerRow[]) ?? [];
+});
+
+/** Detail lowongan terbit (termasuk yang sudah ditutup, agar tautan lama tetap bisa dibuka). */
+export const getCareerBySlug = cache(
+  async (slug: string): Promise<CareerDetail | null> => {
+    const { data, error } = await supabase
+      .from("careers")
+      .select(
+        `${CAREER_LIST}, description, description_en, requirements, requirements_en, apply_type, apply_target`,
+      )
+      .eq("slug", slug)
+      .eq("status", "published")
+      .maybeSingle();
+    logError("careers:detail", error);
+    return (data as unknown as CareerDetail | null) ?? null;
+  },
+);
+
+/** Halaman Khusus terbit berdasarkan alamat (slug). */
+export const getCustomPage = cache(
+  async (
+    slug: string,
+  ): Promise<{
+    slug: string;
+    title: string;
+    seo_description: string | null;
+    theme: unknown;
+    blocks: unknown;
+  } | null> => {
+    const { data, error } = await supabase
+      .from("custom_pages")
+      .select("slug, title, seo_description, theme, blocks")
+      .eq("slug", slug)
+      .eq("status", "published")
+      .maybeSingle();
+    logError("custom_pages", error);
+    return (
+      (data as {
+        slug: string;
+        title: string;
+        seo_description: string | null;
+        theme: unknown;
+        blocks: unknown;
+      } | null) ?? null
+    );
+  },
+);
+
 /** Data untuk sitemap.xml. */
 export async function getSitemapData() {
-  const [levels, news, albums] = await Promise.all([
+  const [levels, news, albums, careers, customPages] = await Promise.all([
     supabase.from("academic_levels").select("slug").eq("status", "published"),
     supabase
       .from("news")
@@ -340,6 +424,8 @@ export async function getSitemapData() {
       .order("published_at", { ascending: false })
       .limit(500),
     supabase.from("galleries").select("slug").eq("status", "published"),
+    supabase.from("careers").select("slug").eq("status", "published"),
+    supabase.from("custom_pages").select("slug").eq("status", "published"),
   ]);
   return {
     levels: ((levels.data as { slug: string }[] | null) ?? []).map(
@@ -349,6 +435,12 @@ export async function getSitemapData() {
       (news.data as { slug: string; published_at: string | null }[] | null) ??
       [],
     albums: ((albums.data as { slug: string }[] | null) ?? []).map(
+      (r) => r.slug,
+    ),
+    careers: ((careers.data as { slug: string }[] | null) ?? []).map(
+      (r) => r.slug,
+    ),
+    customPages: ((customPages.data as { slug: string }[] | null) ?? []).map(
       (r) => r.slug,
     ),
   };

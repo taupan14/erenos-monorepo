@@ -36,7 +36,8 @@
     "news": "News",
     "admission": "Admissions",
     "contact": "Contact",
-    "register": "Apply"
+    "register": "Apply",
+    "careers": "Careers"
   },
   "mega": {
     "title": "Education Levels",
@@ -259,6 +260,31 @@
   "loading": {
     "label": "Loading page…"
   },
+  "careers": {
+    "intro": "Join the Erenos team of educators and staff. Here are the positions currently open.",
+    "empty": "There are no open positions at the moment.",
+    "emptyHint": "Check back regularly, or contact us for more information.",
+    "emptyCta": "Contact Us",
+    "detail": "View details",
+    "deadline": "Application deadline",
+    "noDeadline": "Open until the position is filled",
+    "closed": "This position is now closed.",
+    "descriptionTitle": "Job description",
+    "requirementsTitle": "Requirements",
+    "apply": "Apply Now",
+    "applyTitle": "Interested in applying?",
+    "applyHint": "Prepare your CV and supporting documents, then contact us using the button below.",
+    "back": "Back to all positions",
+    "emailSubject": "Application: {title}",
+    "whatsappText": "Hello, I would like to apply for the {title} position at Erenos Christian School.",
+    "types": {
+      "full_time": "Full-time",
+      "part_time": "Part-time",
+      "contract": "Contract",
+      "internship": "Internship",
+      "volunteer": "Volunteer"
+    }
+  },
   "notFound": {
     "code": "Error 404",
     "title": "Page not found",
@@ -309,6 +335,10 @@
     "unsubscribe": {
       "title": "Newsletter",
       "highlight": "Unsubscribe"
+    },
+    "careers": {
+      "title": "Careers at",
+      "highlight": "Erenos"
     }
   },
   "seo": {
@@ -322,7 +352,8 @@
     "privacy": "How Erenos Christian School collects, uses and protects personal data.",
     "terms": "Terms and conditions for using the Erenos Christian School website.",
     "faq": "Answers to frequently asked questions about Erenos Christian School and admissions.",
-    "unsubscribe": "Stop receiving news and updates from Erenos Christian School."
+    "unsubscribe": "Stop receiving news and updates from Erenos Christian School.",
+    "careers": "Job openings and career opportunities at Erenos Christian School."
   },
   "about": {
     "profile": "School profile",

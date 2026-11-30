@@ -36,7 +36,8 @@
     "news": "Berita",
     "admission": "Admisi",
     "contact": "Kontak",
-    "register": "Daftar"
+    "register": "Daftar",
+    "careers": "Karir"
   },
   "mega": {
     "title": "Jenjang Pendidikan",
@@ -255,6 +256,31 @@
   "loading": {
     "label": "Memuat halaman…"
   },
+  "careers": {
+    "intro": "Bergabunglah dengan tim pendidik dan staf Erenos. Berikut lowongan yang sedang dibuka.",
+    "empty": "Saat ini belum ada lowongan yang dibuka.",
+    "emptyHint": "Pantau halaman ini secara berkala, atau hubungi kami untuk informasi lebih lanjut.",
+    "emptyCta": "Hubungi Kami",
+    "detail": "Lihat detail",
+    "deadline": "Batas pendaftaran",
+    "noDeadline": "Dibuka sampai posisi terisi",
+    "closed": "Lowongan ini sudah ditutup.",
+    "descriptionTitle": "Deskripsi pekerjaan",
+    "requirementsTitle": "Persyaratan",
+    "apply": "Lamar Sekarang",
+    "applyTitle": "Tertarik melamar?",
+    "applyHint": "Siapkan CV dan dokumen pendukung, lalu hubungi kami lewat tombol di bawah.",
+    "back": "Kembali ke daftar lowongan",
+    "emailSubject": "Lamaran: {title}",
+    "whatsappText": "Halo, saya ingin melamar posisi {title} di Erenos Christian School.",
+    "types": {
+      "full_time": "Penuh waktu",
+      "part_time": "Paruh waktu",
+      "contract": "Kontrak",
+      "internship": "Magang",
+      "volunteer": "Relawan"
+    }
+  },
   "notFound": {
     "code": "Kesalahan 404",
     "title": "Halaman tidak ditemukan",
@@ -305,10 +331,14 @@
     "unsubscribe": {
       "title": "Berhenti",
       "highlight": "Berlangganan"
+    },
+    "careers": {
+      "title": "Karir",
+      "highlight": "Erenos"
     }
   },
   "seo": {
-    "about": "Kenali Erenos Christian School: profil, visi dan misi, nilai Kristiani, sambutan kepala sekolah, dan sejarah.",
+    "about": "Kenali Erenos Christian School: profil, visi dan misi, nilai Kristiani, sambutan Direktur Sekolah, dan sejarah.",
     "academics": "Jenjang pendidikan Erenos: KB–TK, SD, SMP, dan SMA dalam satu perjalanan iman dan ilmu.",
     "facilities": "Fasilitas Erenos Christian School yang mendukung anak bertumbuh.",
     "news": "Berita dan kegiatan terbaru dari Erenos Christian School.",
@@ -318,7 +348,8 @@
     "privacy": "Cara Erenos Christian School mengumpulkan, menggunakan, dan melindungi data pribadi.",
     "terms": "Syarat dan ketentuan penggunaan website Erenos Christian School.",
     "faq": "Jawaban atas pertanyaan yang sering diajukan seputar Erenos Christian School dan penerimaan siswa baru.",
-    "unsubscribe": "Berhenti menerima kabar dan kegiatan terbaru dari Erenos Christian School."
+    "unsubscribe": "Berhenti menerima kabar dan kegiatan terbaru dari Erenos Christian School.",
+    "careers": "Lowongan kerja dan peluang berkarier di Erenos Christian School."
   },
   "about": {
     "profile": "Profil sekolah",
@@ -332,10 +363,10 @@
     "missionPlaceholder": "[Teks misi sekolah]",
     "values": "Nilai Kristiani",
     "valuesTitle": "Landasan pendidikan kami",
-    "message": "Sambutan kepala sekolah",
-    "messagePlaceholder": "[Sambutan kepala sekolah]",
-    "principal": "Kepala Sekolah",
-    "photoPrincipal": "Foto kepala sekolah",
+    "message": "Sambutan Direktur Eksekutif",
+    "messagePlaceholder": "[Sambutan Direktur Sekolah]",
+    "principal": "Direktur Sekolah",
+    "photoPrincipal": "Foto Direktur Sekolah",
     "history": "Sejarah",
     "historyTitle": "Perjalanan kami"
   },

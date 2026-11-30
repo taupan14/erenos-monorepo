@@ -23,7 +23,8 @@ export type PageKey =
   | "privacy"
   | "terms"
   | "faq"
-  | "unsubscribe";
+  | "unsubscribe"
+  | "careers";
 
 /** Metadata standar halaman dalam: judul dari kamus, deskripsi SEO, canonical + hreflang. */
 export function pageMetadata(

@@ -8,11 +8,12 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { TopBar } from "@/components/layout/TopBar";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
-import { getLevels, getSiteSettings } from "@/lib/data";
+import { getLevels, getNavRows, getSiteSettings } from "@/lib/data";
 import { LOCALES, isLocale } from "@/lib/i18n";
 import { resolveLevels } from "@/lib/levels";
 import { mediaUrl } from "@/lib/media";
 import { getMessages } from "@/lib/messages";
+import { resolveNav } from "@/lib/nav";
 import "../globals.css";
 
 const inter = Inter({
@@ -68,12 +69,14 @@ export default async function RootLayout({ children, params }: Props) {
   if (!isLocale(locale)) notFound();
 
   const m = getMessages(locale);
-  const [settings, levelRows] = await Promise.all([
+  const [settings, levelRows, navRows] = await Promise.all([
     getSiteSettings(),
     getLevels(),
+    getNavRows(),
   ]);
   const logoUrl = mediaUrl(settings?.logo);
   const levels = resolveLevels(levelRows, locale, m);
+  const navItems = resolveNav(navRows, locale, m);
   const schoolName = settings?.school_name ?? "Erenos Christian School";
 
   return (
@@ -105,6 +108,7 @@ export default async function RootLayout({ children, params }: Props) {
             logoUrl={logoUrl}
             schoolName={schoolName}
             levels={levels}
+            items={navItems}
           />
           <main id="konten">{children}</main>
           <SiteFooter

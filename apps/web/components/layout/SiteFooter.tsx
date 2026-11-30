@@ -68,7 +68,7 @@ export async function SiteFooter({
   const stats = await getVisitorStats();
 
   return (
-    <footer className="relative mt-24 bg-deep text-[#c9d7f2]">
+    <footer data-site-footer className="relative mt-24 bg-deep text-[#c9d7f2]">
       {/* Bahu ceruk di kiri-kanan kartu (hanya layar lebar) */}
       <span
         aria-hidden
@@ -160,6 +160,9 @@ export async function SiteFooter({
               </Link>
               <Link href={h("/kontak")} className={linkCls}>
                 {m.nav.contact}
+              </Link>
+              <Link href={h("/karir")} className={linkCls}>
+                {m.nav.careers}
               </Link>
               <Link href={h("/kebijakan-privasi")} className={linkCls}>
                 {m.footer.privacy}

@@ -76,7 +76,7 @@ export const PAGE_ORDER = [
   { slug: "tentang-kami", title: "Tentang Kami" },
   { slug: "visi-misi", title: "Visi & Misi" },
   { slug: "nilai-kristiani", title: "Nilai Kristiani" },
-  { slug: "sambutan-kepala-sekolah", title: "Sambutan Kepala Sekolah" },
+  { slug: "sambutan-direktur-sekolah", title: "Sambutan Direktur Sekolah" },
   { slug: "sejarah", title: "Sejarah" },
   { slug: "kebijakan-privasi", title: "Kebijakan Privasi" },
   { slug: "syarat-ketentuan", title: "Syarat & Ketentuan" },

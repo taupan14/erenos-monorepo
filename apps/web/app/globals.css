@@ -162,3 +162,8 @@ body {
   background: var(--soft);
   color: var(--deep);
 }
+
+/* Halaman Khusus: sembunyikan footer situs bila "Gunakan footer" dimatikan di editor CMS */
+body:has([data-hide-footer]) [data-site-footer] {
+  display: none;
+}
