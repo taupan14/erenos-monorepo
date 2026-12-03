@@ -586,8 +586,9 @@ export function PageBuilder({
                 onAdd={() => insert(t, blocks.length)}
               />
             ))}
-            <p className="mt-3 text-xs text-muted">
-              Seret blok ke susunan, atau klik untuk menambah di bagian bawah.
+            <p className="mt-3 text-sm text-red-500">
+              Seret blok ke susunan, atau klik untuk menambahkan di bagian
+              bawah.
             </p>
           </aside>
 
