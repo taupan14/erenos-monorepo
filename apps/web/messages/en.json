@@ -372,7 +372,10 @@
     "principal": "Principal",
     "photoPrincipal": "Principal photo",
     "history": "History",
-    "historyTitle": "Our journey"
+    "historyTitle": "Our journey",
+    "photoHead": "Headmaster photo",
+    "messageHead": "Headmaster's message",
+    "headOfSchool": "Headmaster"
   },
   "level": {
     "intro": "Introduction",

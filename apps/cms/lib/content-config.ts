@@ -14,7 +14,7 @@ export type Col = {
   max?: number;
   rows?: number;
   hint?: string;
-  group?: "seo";
+  group?: "seo" | "principal";
   validate?: "href";
 };
 export type ListField = {
@@ -50,6 +50,8 @@ export type EntityDef = {
   creatable?: boolean;
   sortable?: boolean;
   slugFrom?: string;
+  /** Kolom foto tambahan (selain cover), mis. foto kepala sekolah. */
+  extraMediaCols?: string[];
 };
 export type Row = Record<string, string>;
 
@@ -76,7 +78,7 @@ export const PAGE_ORDER = [
   { slug: "tentang-kami", title: "Tentang Kami" },
   { slug: "visi-misi", title: "Visi & Misi" },
   { slug: "nilai-kristiani", title: "Nilai Kristiani" },
-  { slug: "sambutan-direktur-sekolah", title: "Sambutan Direktur Sekolah" },
+  { slug: "sambutan-kepala-sekolah", title: "Sambutan Kepala Sekolah" },
   { slug: "sejarah", title: "Sejarah" },
   { slug: "kebijakan-privasi", title: "Kebijakan Privasi" },
   { slug: "syarat-ketentuan", title: "Syarat & Ketentuan" },
@@ -271,6 +273,7 @@ export function levelDef(): EntityDef {
     coverCol: "cover_media_id",
     base: "/konten/jenjang",
     hasGallery: true,
+    extraMediaCols: ["principal_media_id"],
     metaCols: [],
     cols: [
       {
@@ -303,6 +306,30 @@ export function levelDef(): EntityDef {
         max: 500,
       },
       { name: "content", en: "content_en", label: "Isi", kind: "rich" },
+      {
+        name: "principal_name",
+        label: "Nama kepala sekolah",
+        kind: "text",
+        max: 120,
+        group: "principal",
+        hint: "Kosongkan seluruh bagian sambutan bila tidak ingin menampilkannya di halaman jenjang.",
+      },
+      {
+        name: "principal_quote",
+        en: "principal_quote_en",
+        label: "Kutipan pembuka",
+        kind: "textarea",
+        max: 500,
+        rows: 3,
+        group: "principal",
+      },
+      {
+        name: "principal_message",
+        en: "principal_message_en",
+        label: "Isi sambutan",
+        kind: "rich",
+        group: "principal",
+      },
       ...SEO,
     ],
     lists: [

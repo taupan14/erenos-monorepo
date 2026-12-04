@@ -19,4 +19,5 @@ export const AUDIT_LABEL: Record<string, string> = {
   "staff.activate": "Mengaktifkan akun",
   "staff.deactivate": "Menonaktifkan akun",
   "staff.reset_password": "Mengatur ulang kata sandi",
+  "staff.delete": "Menghapus akun",
 };

@@ -183,6 +183,65 @@ export async function updateStaffAccess(
   return { ok: true };
 }
 
+/**
+ * Menghapus akun staf secara permanen (login + profil). Aturan:
+ * - hanya Super Admin; tidak bisa menghapus akun sendiri;
+ * - hanya akun yang sudah NONAKTIF (nonaktifkan dulu: dua langkah, lebih aman dari salah klik);
+ * - database menolak bila itu super admin aktif terakhir (migrasi staff_delete_guard).
+ * Konten buatan akun itu tidak ikut terhapus; migrasi staff_delete_guard memastikan tidak ada FK CASCADE.
+ */
+export async function deleteStaff(id: string): Promise<Result> {
+  const staff = await requireSuper();
+  if (!staff) return { ok: false, error: FORBIDDEN };
+  if (!UUID_RE.test(id)) return { ok: false, error: "ID tidak valid." };
+  if (id === staff.id)
+    return {
+      ok: false,
+      error: "Anda tidak dapat menghapus akun Anda sendiri.",
+    };
+
+  let admin;
+  try {
+    admin = createAdminClient();
+  } catch {
+    return { ok: false, error: NO_KEY };
+  }
+
+  const { data: target } = await admin
+    .from("profiles")
+    .select("id, role, is_active")
+    .eq("id", id)
+    .maybeSingle();
+  if (!target) return { ok: false, error: "Akun tidak ditemukan." };
+  if (target.is_active)
+    return {
+      ok: false,
+      error: "Nonaktifkan akun ini terlebih dahulu sebelum menghapusnya.",
+    };
+
+  // Email dicatat di riwayat karena baris profil hilang setelah penghapusan
+  const { data: found } = await admin.auth.admin.getUserById(id);
+  const email = found?.user?.email ?? "";
+
+  const { error } = await admin.auth.admin.deleteUser(id);
+  if (error) {
+    const linked = /database error|foreign key|violates/i.test(error.message);
+    return {
+      ok: false,
+      error: linked
+        ? `Akun ini tidak bisa dihapus karena masih terhubung dengan data lain. Biarkan akun dinonaktifkan. (${error.message})`
+        : `Gagal menghapus akun: ${error.message}`,
+    };
+  }
+
+  await audit(staff.id, "staff.delete", id, {
+    email,
+    role: String(target.role),
+  });
+  revalidatePath("/akun");
+  return { ok: true };
+}
+
 export async function resetStaffPassword(id: string): Promise<PasswordResult> {
   const staff = await requireSuper();
   if (!staff) return { ok: false, error: FORBIDDEN };

@@ -1,5 +1,6 @@
 import type { Locale } from "./i18n";
-import { loc } from "./localize";
+import { altText, loc } from "./localize";
+import { mediaUrl, type MediaRef } from "./media";
 import type { Messages } from "./messages";
 
 /** Maksimal item di header termasuk Beranda. Batas yang sama dijaga CMS dan fungsi SQL save_nav_menu. */
@@ -145,4 +146,35 @@ export function resolveNav(
   }
 
   return [home, ...items.slice(0, NAV_MAX_ITEMS - 1)];
+}
+
+/** Baris academic_menu_card yang terbit. */
+export type MenuCardRow = {
+  title: string | null;
+  title_en: string | null;
+  description: string | null;
+  description_en: string | null;
+  photo: MediaRef;
+};
+
+/** Kartu besar di mega menu Akademik, siap tampil. */
+export type MegaCardView = {
+  title: string;
+  text: string;
+  photoUrl: string | null;
+  photoAlt: string;
+};
+
+/** Isi dari CMS bila ada; bagian yang kosong memakai teks bawaan kamus. */
+export function resolveMegaCard(
+  row: MenuCardRow | null,
+  locale: Locale,
+  m: Messages,
+): MegaCardView {
+  return {
+    title: loc(row, "title", locale) ?? m.mega.title,
+    text: loc(row, "description", locale) ?? m.mega.text,
+    photoUrl: mediaUrl(row?.photo),
+    photoAlt: altText(row?.photo, locale, m.mega.photo),
+  };
 }

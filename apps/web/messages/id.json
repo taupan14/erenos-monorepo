@@ -368,7 +368,10 @@
     "principal": "Direktur Sekolah",
     "photoPrincipal": "Foto Direktur Sekolah",
     "history": "Sejarah",
-    "historyTitle": "Perjalanan kami"
+    "historyTitle": "Perjalanan kami",
+    "photoHead": "Foto Kepala Sekolah",
+    "messageHead": "Sambutan Kepala Sekolah",
+    "headOfSchool": "Kepala Sekolah"
   },
   "level": {
     "intro": "Pengantar",

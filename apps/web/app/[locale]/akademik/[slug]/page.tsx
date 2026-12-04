@@ -20,6 +20,9 @@ type Props = { params: Promise<{ locale: string; slug: string }> };
 
 const PROGRAM_ICONS: IconName[] = ["book", "cross", "ball", "heart"];
 
+const kicker =
+  "mb-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#8a6200]";
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const locale = await resolveLocale(params);
@@ -63,6 +66,19 @@ export default async function LevelPage({ params }: Props) {
   const contentHtml = level ? loc(level, "content", locale) : null;
   const cover = mediaUrl(level?.cover);
 
+  // Sambutan kepala sekolah jenjang ini; seluruh bagian disembunyikan bila semua isiannya kosong
+  const principalName = level?.principal_name?.trim() || null;
+  const principalQuote = level ? loc(level, "principal_quote", locale) : null;
+  const principalHtml = level ? loc(level, "principal_message", locale) : null;
+  const showPrincipal = Boolean(
+    principalName || principalQuote || principalHtml,
+  );
+  const principalRole =
+    locale === "en"
+      ? `${short} ${m.about.headOfSchool}`
+      : `${m.about.headOfSchool} ${short}`;
+  const principalPhoto = level?.principal_photo ?? null;
+
   const tabs = resolveLevels(levelRows, locale, m).map((l) => ({
     label: l.short,
     href: localeHref(locale, `/akademik/${l.slug}`),
@@ -105,9 +121,7 @@ export default async function LevelPage({ params }: Props) {
 
       <section className="mx-auto grid max-w-[1200px] gap-10 px-5 py-16 sm:px-8 lg:grid-cols-[1.2fr_0.8fr] lg:gap-14">
         <Reveal>
-          <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#8a6200]">
-            {m.level.intro}
-          </p>
+          <p className={kicker}>{m.level.intro}</p>
           <h2 className="mb-4 font-serif text-[clamp(1.625rem,3.5vw,2.125rem)] font-bold leading-tight text-deep">
             {summary}
           </h2>
@@ -141,9 +155,7 @@ export default async function LevelPage({ params }: Props) {
         <section className="bg-soft py-14">
           <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
             <Reveal>
-              <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#8a6200]">
-                {m.level.programs}
-              </p>
+              <p className={kicker}>{m.level.programs}</p>
               <h2 className="mb-7 font-serif text-[clamp(1.625rem,3.5vw,2.125rem)] font-bold text-deep">
                 {m.level.programsTitle}
               </h2>
@@ -176,12 +188,46 @@ export default async function LevelPage({ params }: Props) {
         </section>
       )}
 
+      {/* Sambutan kepala sekolah jenjang (gaya sama dengan sambutan di halaman Tentang) */}
+      {showPrincipal && (
+        <section className="mx-auto max-w-[1200px] px-5 pb-16 pt-12 sm:px-8">
+          <Reveal>
+            <div className="grid items-center gap-8 rounded-[20px] bg-soft p-7 md:grid-cols-[220px_1fr] md:gap-10 md:p-10">
+              <div className="relative mx-auto size-[200px] overflow-hidden rounded-full border-4 border-accent bg-[#dce5f5] md:size-[210px]">
+                <Photo
+                  src={mediaUrl(principalPhoto)}
+                  alt={altText(principalPhoto, locale, m.about.photoHead)}
+                  label={m.about.photoHead}
+                  icon="users"
+                  sizes="210px"
+                />
+              </div>
+              <div>
+                <p className={kicker}>{m.about.messageHead}</p>
+                {principalQuote && (
+                  <blockquote className="mb-4 font-serif text-[clamp(1.375rem,2.6vw,1.875rem)] font-semibold italic leading-snug text-deep">
+                    “{principalQuote}”
+                  </blockquote>
+                )}
+                {principalHtml && <Prose html={principalHtml} />}
+                <p className="mt-4 font-serif text-lg font-bold text-deep">
+                  {principalName ?? principalRole}
+                  {principalName && (
+                    <span className="ml-2 text-sm font-normal text-muted">
+                      · {principalRole}
+                    </span>
+                  )}
+                </p>
+              </div>
+            </div>
+          </Reveal>
+        </section>
+      )}
+
       {cells.length > 0 && (
         <section className="mx-auto max-w-[1200px] px-5 py-16 sm:px-8">
           <Reveal>
-            <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#8a6200]">
-              {m.level.activities}
-            </p>
+            <p className={kicker}>{m.level.activities}</p>
             <h2 className="mb-7 font-serif text-[clamp(1.625rem,3.5vw,2.125rem)] font-bold text-deep">
               {fmt(m.level.activitiesTitle, { name: short })}
             </h2>

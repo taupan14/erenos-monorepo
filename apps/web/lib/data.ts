@@ -1,5 +1,5 @@
 import { cache } from "react";
-import type { NavRow } from "./nav";
+import type { MenuCardRow, NavRow } from "./nav";
 import { supabase } from "./supabase";
 import type {
   AboutPage,
@@ -52,6 +52,20 @@ export const getLevels = cache(async (): Promise<LevelRow[]> => {
     .order("sort_order");
   logError("academic_levels", error);
   return (data as unknown as LevelRow[]) ?? [];
+});
+
+/** Kartu "Jenjang Pendidikan" di mega menu Akademik (terbit). Kosong/gagal → memakai teks bawaan kamus. */
+export const getMenuCard = cache(async (): Promise<MenuCardRow | null> => {
+  const { data, error } = await supabase
+    .from("academic_menu_card")
+    .select(
+      `title, title_en, description, description_en, photo:media!media_id(${MEDIA})`,
+    )
+    .eq("id", 1)
+    .eq("status", "published")
+    .maybeSingle();
+  logError("academic_menu_card", error);
+  return (data as unknown as MenuCardRow | null) ?? null;
 });
 
 /** Menu header yang terbit (menu tetap + custom + sub-menu). Kosong/gagal → header memakai susunan bawaan. */
@@ -184,7 +198,7 @@ export const getLevelBySlug = cache(
     const { data, error } = await supabase
       .from("academic_levels")
       .select(
-        `id, code, slug, name, name_en, short_name, summary, summary_en, programs, facts, content, content_en, cover:media!cover_media_id(${MEDIA}), gallery:galleries!gallery_id(items:gallery_items(sort_order, caption, caption_en, media:media!media_id(${MEDIA})))`,
+        `id, code, slug, name, name_en, short_name, summary, summary_en, programs, facts, content, content_en, principal_name, principal_quote, principal_quote_en, principal_message, principal_message_en, principal_photo:media!principal_media_id(${MEDIA}), cover:media!cover_media_id(${MEDIA}), gallery:galleries!gallery_id(items:gallery_items(sort_order, caption, caption_en, media:media!media_id(${MEDIA})))`,
       )
       .eq("slug", slug)
       .eq("status", "published")

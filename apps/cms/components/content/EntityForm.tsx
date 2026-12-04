@@ -32,6 +32,8 @@ export type EntityFormProps = {
   cover: PickedMedia | null;
   coverLabel: string;
   coverField?: string;
+  /** Pemilih foto tambahan (mis. foto kepala sekolah). */
+  extraMedia?: { name: string; label: string; initial: PickedMedia | null }[];
   gallery: { id: string; options: { id: string; title: string }[] } | null;
   enMissing: number;
   canDelete?: boolean;
@@ -47,9 +49,14 @@ type Item = {
   rows?: number;
   hint?: string;
   required?: boolean;
-  group?: "seo";
+  group?: "seo" | "principal";
   href?: boolean;
 };
+
+const GROUP_TITLE = {
+  seo: "SEO",
+  principal: "Sambutan Kepala Sekolah",
+} as const;
 
 export function EntityForm(p: EntityFormProps) {
   const [state, action, pending] = useActionState<EntityState, FormData>(
@@ -152,7 +159,7 @@ export function EntityForm(p: EntityFormProps) {
   };
 
   const panel = (lang: "id" | "en") => {
-    let seoShown = false;
+    const shown = new Set<string>();
     return (
       <div
         role="tabpanel"
@@ -164,11 +171,11 @@ export function EntityForm(p: EntityFormProps) {
         {itemsFor(lang).map((it) => {
           const err = state.fieldErrors?.[it.name];
           const heading =
-            it.group === "seo" && !seoShown
-              ? ((seoShown = true),
+            it.group && !shown.has(it.group)
+              ? (shown.add(it.group),
                 (
                   <p className="border-t border-line pt-4 text-sm font-semibold">
-                    SEO
+                    {GROUP_TITLE[it.group]}
                   </p>
                 ))
               : null;
@@ -333,6 +340,12 @@ export function EntityForm(p: EntityFormProps) {
             <p className="mb-2 text-sm font-medium">{p.coverLabel}</p>
             <MediaPicker name={coverField} initial={p.cover} />
           </div>
+          {p.extraMedia?.map((em) => (
+            <div key={em.name} className={CARD}>
+              <p className="mb-2 text-sm font-medium">{em.label}</p>
+              <MediaPicker name={em.name} initial={em.initial} />
+            </div>
+          ))}
           {p.gallery && (
             <div className={CARD}>
               <label htmlFor="gallery_id" className="text-sm font-medium">

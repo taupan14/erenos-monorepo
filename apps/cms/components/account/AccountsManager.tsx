@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { USER_ROLES, USER_ROLE_LABEL, type UserRole } from "@erenos/shared";
 import {
   createStaff,
+  deleteStaff,
   resetStaffPassword,
   updateStaffAccess,
   type CreateState,
@@ -214,6 +215,26 @@ export function AccountsManager({
                     }}
                   >
                     Atur ulang sandi
+                  </button>
+                  <button
+                    type="button"
+                    disabled={pending || s.is_active}
+                    title={
+                      s.is_active
+                        ? "Nonaktifkan akun ini dulu untuk bisa menghapusnya"
+                        : undefined
+                    }
+                    className="text-sm font-semibold text-red-700 underline disabled:no-underline disabled:opacity-40"
+                    onClick={() => {
+                      if (
+                        window.confirm(
+                          `Hapus akun ${s.email} secara permanen? Orang ini tidak bisa masuk lagi dan tindakan ini tidak bisa dibatalkan.`,
+                        )
+                      )
+                        run(() => deleteStaff(s.id));
+                    }}
+                  >
+                    Hapus
                   </button>
                 </>
               )}

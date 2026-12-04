@@ -131,6 +131,12 @@ export type LevelFact = { label?: string; label_en?: string; value?: string };
 export type LevelDetail = LevelRow & {
   content: string;
   content_en: string | null;
+  principal_name: string | null;
+  principal_quote: string | null;
+  principal_quote_en: string | null;
+  principal_message: string | null;
+  principal_message_en: string | null;
+  principal_photo: MediaRef;
   facts: LevelFact[] | null;
   gallery: { items: GalleryPhoto[] } | null;
 };

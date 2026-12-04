@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 import { fmt, withLocale } from "@/lib/i18n";
 import type { LevelView } from "@/lib/levels";
-import type { NavItemView } from "@/lib/nav";
+import type { MegaCardView, NavItemView } from "@/lib/nav";
 import { LOGO } from "@/lib/site";
 import { useI18n } from "@/components/i18n/I18nProvider";
 import { Icon } from "@/components/ui/Icon";
@@ -35,11 +35,13 @@ export function SiteHeader({
   schoolName,
   levels,
   items,
+  megaCard,
 }: {
   logoUrl: string | null;
   schoolName: string;
   levels: LevelView[];
   items: NavItemView[];
+  megaCard: MegaCardView;
 }) {
   const { m, href, locale } = useI18n();
   const pathname = usePathname();
@@ -328,17 +330,18 @@ export function SiteHeader({
                   className="group relative row-span-2 overflow-hidden rounded-2xl bg-[#eef3fb] p-[18px]"
                 >
                   <b className="mb-1.5 block text-[15px] text-deep">
-                    {m.mega.title}
+                    {megaCard.title}
                   </b>
                   <p className="max-w-[75%] text-[13px] leading-relaxed text-muted">
-                    {m.mega.text}
+                    {megaCard.text}
                   </p>
                   <div className="absolute inset-x-[18px] bottom-[18px] h-[130px] overflow-hidden rounded-[14px]">
                     <Photo
-                      src={null}
-                      alt={m.mega.photo}
+                      src={megaCard.photoUrl}
+                      alt={megaCard.photoAlt}
                       label={m.mega.photo}
                       icon="users"
+                      sizes="320px"
                     />
                   </div>
                 </Link>
